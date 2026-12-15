@@ -6,6 +6,7 @@ import Link from "next/link";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://www.dailycravehive.com/write-for-us" },
   title: "Write For Us — Guest Posts on Creator & Adult Platforms",
   description:
     "Submit a guest post to Daily Crave Hive — creator economy, adult platforms, earning guides and platform reviews. Free and sponsored options. 18+ niche.",

@@ -6,6 +6,7 @@ import Link from "next/link";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "https://www.dailycravehive.com/disclaimer" },
   title: "Disclaimer",
   description:
     "Disclaimer for DailyCraveHive — informational content only, affiliate disclosure, 18+ notice, and no legal or financial advice.",

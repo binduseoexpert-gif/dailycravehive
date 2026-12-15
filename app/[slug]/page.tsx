@@ -39,7 +39,7 @@ export async function generateMetadata({
   const postUrl = `${SITE_URL}/${slug}`;
   const ogImage = post.thumbnail
     ? `${SITE_URL}${post.thumbnail}`
-    : `${SITE_URL}/images/og-default.png`;
+    : `${SITE_URL}/images/og-default.webp`;
 
     return {
       title: post.metaTitle ? { absolute: post.metaTitle } : post.title,
@@ -276,7 +276,7 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   const postUrl = `${SITE_URL}/${slug}`;
-  const ogImage = post.thumbnail ? `${SITE_URL}${post.thumbnail}` : `${SITE_URL}/images/og-default.png`;
+  const ogImage = post.thumbnail ? `${SITE_URL}${post.thumbnail}` : `${SITE_URL}/images/og-default.webp`;
 
   const personSchema = {
     "@type": "Person",
@@ -300,7 +300,7 @@ export default async function BlogPostPage({
       "@type": "Organization",
       name: "DailyCraveHive",
       url: SITE_URL,
-      logo: { "@type": "ImageObject", url: `${SITE_URL}/images/logo.png` },
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/images/logo.webp` },
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
     url: postUrl,

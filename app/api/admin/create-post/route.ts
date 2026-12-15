@@ -58,7 +58,7 @@ export async function POST(req: Request) {
       `categorySlug: ${yamlStr(slugify(category || ""))}`,
       `date: ${yamlStr(date)}`,
       `excerpt: ${yamlStr(excerpt)}`,
-      `thumbnail: ${yamlStr(thumbnail || `/images/${slug}.png`)}`,
+      `thumbnail: ${yamlStr(thumbnail || `/images/${slug}.webp`)}`,
       `featured: ${featured ? "true" : "false"}`,
     ];
     if (metaTitle && metaTitle.trim()) lines.push(`metaTitle: ${yamlStr(metaTitle)}`);

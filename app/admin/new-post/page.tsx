@@ -221,7 +221,7 @@ export default function NewPostPage() {
                 <button type="button" onClick={clearImage} className="text-xs text-red-600 underline">Delete</button>
               </div>
             ) : (
-              <input className={`${input} mt-2`} value={thumbnail} onChange={(e) => setThumbnail(e.target.value)} placeholder={`or manual path: /images/${slug || "post-slug"}.png`} />
+              <input className={`${input} mt-2`} value={thumbnail} onChange={(e) => setThumbnail(e.target.value)} placeholder={`or manual path: /images/${slug || "post-slug"}.webp`} />
             )}
           </div>
         </div>

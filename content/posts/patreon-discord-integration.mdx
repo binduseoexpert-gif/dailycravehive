@@ -4,7 +4,7 @@ category: "Guides"
 categorySlug: "guides"
 date: "2026-11-20"
 excerpt: "Patreon's Discord integration maps paid tiers to server roles. Here's the official three-step setup, how role sync works, and what to check when access fails."
-thumbnail: "/images/patreon-discord-integration.png"
+thumbnail: "/images/patreon-discord-integration.webp"
 thumbnailCaption: "Patreon's official setup has three steps: create Discord roles, connect the Patreon bot and move it above the roles it manages, then assign those roles to paid tiers. Generic illustration, not the real Discord interface."
 featured: false
 metaTitle: "Patreon Discord Integration: Paid Roles and Access Fixes"
@@ -53,7 +53,7 @@ Next, open the same Discord server, go to **Server Settings** then **Roles**, re
 
 Official help says this placement "ensures that it can help assign roles to new paid members and remove roles from those who are no longer paying." Leaving the bot below roles linked to Patreon tiers "may prevent it from assigning roles." The same article later recommends "keeping the Patreon Discord bot above your other roles (but below your admin roles)." If a user role sits higher than the bot, the bot "won't be able to update that user's information." Do not fix that by making the bot an Admin or by changing its permissions: "Adding or removing permissions for the Patreon bot may break the integration!"
 
-![Discord roles list with admin and collaborator roles at the top, the Patreon Discord bot in the middle, and paid tier roles below it](/images/patreon-discord-integration-roles.png)
+![Discord roles list with admin and collaborator roles at the top, the Patreon Discord bot in the middle, and paid tier roles below it](/images/patreon-discord-integration-roles.webp)
 
 *Official help says to keep the Patreon Discord bot above the member roles it should assign, with admin or collaborator roles above the bot. Generic illustration, not the real Discord interface.*
 
@@ -70,7 +70,7 @@ Do not assign the bot's own role (named "Patreon," unless you renamed it) to a t
 
 This guide walks through **one Patreon page** linked to **one Discord server**. Official help currently says two different things about more than one page. The role-setup section says, "For our Patreon Discord bot to work properly, only one Patreon campaign can be integrated into a server." The FAQ says you can link multiple Patreon pages to a Discord server if you assign **separate roles**, and that "a role cannot be used for multiple pages." Because those statements conflict, confirm what the Apps settings screen allows before you rely on a second page sharing the same server.
 
-![Generic Apps settings graphic with Discord connected and each paid tier toggled on with its own member role selected](/images/patreon-discord-integration-tiers.png)
+![Generic Apps settings graphic with Discord connected and each paid tier toggled on with its own member role selected](/images/patreon-discord-integration-tiers.webp)
 
 *Official help says you enable Discord on a paid tier in Apps settings and must select a role for the bot to manage. The integration is for paid members only. Generic illustration, not the real Patreon interface.*
 

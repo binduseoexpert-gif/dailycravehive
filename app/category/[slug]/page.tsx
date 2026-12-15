@@ -88,7 +88,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       siteName: "Daily Crave Hive",
       images: [
         {
-          url: `${SITE_URL}/images/og-default.png`,
+          url: `${SITE_URL}/images/og-default.webp`,
           width: 1200,
           height: 630,
           alt: `${meta.h1} — Daily Crave Hive`,
@@ -99,7 +99,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       card: "summary_large_image",
       title: meta.metaTitle,
       description: meta.description,
-      images: [`${SITE_URL}/images/og-default.png`],
+      images: [`${SITE_URL}/images/og-default.webp`],
     },
     robots: {
       index: true,

@@ -46,7 +46,7 @@ export const metadata: Metadata = {
       "See 2026 fees, payout rules and scam checks for creator platforms before you pay. Reviews, comparisons and guides, with no sponsored rankings. 18+.",
     images: [
       {
-        url: `${SITE_URL}/images/og-default.png`,
+        url: `${SITE_URL}/images/og-default.webp`,
         width: 1200,
         height: 630,
         alt: "Daily Crave Hive — Creator & Adult Platform Reviews",
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     title: "Creator Platform Reviews: Fees Before You Join (2026)",
     description:
       "See 2026 fees, payout rules and scam checks for creator platforms before you pay. Reviews, comparisons and guides, with no sponsored rankings. 18+.",
-    images: [`${SITE_URL}/images/og-default.png`],
+    images: [`${SITE_URL}/images/og-default.webp`],
   },
 
   robots: {
@@ -93,7 +93,7 @@ export default function RootLayout({
     "@type": "Organization",
     name: "Daily Crave Hive",
     url: SITE_URL,
-    logo: `${SITE_URL}/images/logo.png`,
+    logo: `${SITE_URL}/images/logo.webp`,
     description:
       "Honest reviews, comparisons and rankings of creator and adult platforms — real fees, verified payouts and scam checks, based on published terms and reports.",
     sameAs: [

@@ -167,7 +167,7 @@ export default function EditPostPage() {
                   <button type="button" onClick={clearImage} className="text-xs text-red-600 underline">Delete</button>
                 </div>
               ) : (
-                <input className={`${input} mt-2`} value={thumbnail} onChange={(e) => setThumbnail(e.target.value)} placeholder={`current path: /images/${slug}.png`} />
+                <input className={`${input} mt-2`} value={thumbnail} onChange={(e) => setThumbnail(e.target.value)} placeholder={`current path: /images/${slug}.webp`} />
               )}
             </div>
           </div>

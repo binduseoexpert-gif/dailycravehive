@@ -87,7 +87,7 @@ export async function PUT(req: Request, { params }: { params: Promise<{ slug: st
       `categorySlug: ${yamlStr(slugify(category || ""))}`,
       `date: ${yamlStr(date || new Date().toISOString().split("T")[0])}`,
       `excerpt: ${yamlStr(excerpt)}`,
-      `thumbnail: ${yamlStr(thumbnail || `/images/${slug}.png`)}`,
+      `thumbnail: ${yamlStr(thumbnail || `/images/${slug}.webp`)}`,
       `featured: ${featured ? "true" : "false"}`,
     ];
     if (updated && String(updated).trim()) lines.push(`updated: ${yamlStr(updated)}`);

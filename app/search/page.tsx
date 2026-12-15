@@ -8,6 +8,7 @@ export const revalidate = 86400;
 export const metadata: Metadata = {
   title: "Search — DailyCraveHive",
   robots: { index: false, follow: true },
+  alternates: { canonical: "https://www.dailycravehive.com/search" },
 };
 
 export default function SearchPage() {

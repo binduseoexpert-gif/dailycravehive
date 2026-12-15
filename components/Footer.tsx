@@ -13,7 +13,7 @@ export default function Footer() {
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 px-6 md:grid-cols-[2fr_0.7fr_0.7fr]">
         <div>
           <Link href="/">
-            <img src="/images/logo.png" alt="DailyCraveHive" className="h-16 w-auto" />
+            <img src="/images/logo.webp" alt="DailyCraveHive" className="h-16 w-auto" />
           </Link>
           <p className="mt-5 max-w-xs text-[14px] leading-relaxed text-white/80">
             Honest reviews, comparisons and rankings of creator and adult platforms —
