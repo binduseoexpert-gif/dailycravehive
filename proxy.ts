@@ -27,6 +27,10 @@ const LEGACY_REDIRECTS: Record<string, string> = {
   // Company URL canonicals (also listed in next.config redirects)
   "/about-us": "/about",
   "/contact-us": "/contact",
+  // MYM feature guides merged into /mym-review (2026-12-15)
+  "/mym-private-media-requests": "/mym-review",
+  "/mym-certification": "/mym-review",
+  "/mym-ambassador-program": "/mym-review",
 };
 
 const GONE_HTML = `<!DOCTYPE html>
