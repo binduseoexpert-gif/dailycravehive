@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getAllPostSlugs, getAllPosts, getPostBySlug, formatDate } from "@/lib/posts";
 import { AUTHOR } from "@/lib/author";
+import { ORGANIZATION } from "@/lib/organization";
 import { getImageDimensions } from "@/lib/image-dimensions";
 import AuthorBox from "@/components/AuthorBox";
 import AffiliateCTA from "@/components/AffiliateCTA";
@@ -297,7 +298,7 @@ export default async function BlogPostPage({
     url: AUTHOR.url,
     jobTitle: AUTHOR.role,
     sameAs: AUTHOR.sameAs,
-    worksFor: { "@type": "Organization", name: "Daily Crave Hive", url: SITE_URL },
+    worksFor: { "@type": "Organization", name: ORGANIZATION.name, url: SITE_URL, sameAs: ORGANIZATION.sameAs },
   };
 
   const articleSchema = {
@@ -311,9 +312,10 @@ export default async function BlogPostPage({
     author: personSchema,
     publisher: {
       "@type": "Organization",
-      name: "Daily Crave Hive",
+      name: ORGANIZATION.name,
       url: SITE_URL,
       logo: { "@type": "ImageObject", url: `${SITE_URL}/images/logo.webp` },
+      sameAs: ORGANIZATION.sameAs,
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
     url: postUrl,
@@ -340,7 +342,7 @@ export default async function BlogPostPage({
   const isReviewPost = /\breview\b/i.test(post.title);
   const toolName = isReviewPost ? post.title.split(/\s+Review/i)[0].trim() : null;
   const reviewSchema = isReviewPost && visibleScore && toolName
-    ? { "@context": "https://schema.org", "@type": "Review", itemReviewed: { "@type": "Organization", name: toolName }, author: personSchema, reviewRating: { "@type": "Rating", ratingValue: visibleScore.value, bestRating: visibleScore.best, worstRating: "1" }, publisher: { "@type": "Organization", name: "Daily Crave Hive", url: SITE_URL }, datePublished: post.date, url: postUrl }
+    ? { "@context": "https://schema.org", "@type": "Review", itemReviewed: { "@type": "Organization", name: toolName }, author: personSchema, reviewRating: { "@type": "Rating", ratingValue: visibleScore.value, bestRating: visibleScore.best, worstRating: "1" }, publisher: { "@type": "Organization", name: ORGANIZATION.name, url: SITE_URL, sameAs: ORGANIZATION.sameAs }, datePublished: post.date, dateModified: post.updated || post.date, url: postUrl }
     : null;
   const thumbnailDims = getImageDimensions(post.thumbnail);
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AUTHOR } from "@/lib/author";
+import { ORGANIZATION } from "@/lib/organization";
 import { formatDate, getAllPosts } from "@/lib/posts";
 
 const SITE_URL = "https://www.dailycravehive.com";
@@ -28,8 +29,9 @@ export default function AlmaMartinAuthorPage() {
     sameAs: AUTHOR.sameAs,
     worksFor: {
       "@type": "Organization",
-      name: "Daily Crave Hive",
+      name: ORGANIZATION.name,
       url: SITE_URL,
+      sameAs: ORGANIZATION.sameAs,
     },
   };
 
@@ -65,6 +67,36 @@ export default function AlmaMartinAuthorPage() {
           </Link>
           : published fees, terms of service, official help centers, plus user and press
           reports. Rankings are not for sale.
+        </p>
+        <p className="mt-4 text-base leading-relaxed text-gray-700">
+          Public profiles:{" "}
+          <a
+            href="https://www.indiehackers.com/AlmaMartin/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#c93842] underline"
+          >
+            Indie Hackers
+          </a>
+          ,{" "}
+          <a
+            href="https://medium.com/@almamartin"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#c93842] underline"
+          >
+            Medium
+          </a>
+          , and{" "}
+          <a
+            href="https://app.qwoted.com/sources/alma-martin"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#c93842] underline"
+          >
+            Qwoted
+          </a>
+          .
         </p>
 
         <h2 className="mb-6 mt-12 border-l-4 border-[#E8505B] pl-4 text-2xl font-bold text-[#1a1a2e]">

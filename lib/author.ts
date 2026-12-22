@@ -9,6 +9,8 @@ export const AUTHOR = {
   url: "https://www.dailycravehive.com/author/alma-martin",
   path: "/author/alma-martin",
   sameAs: [
-    "https://www.indiehackers.com/AlmaMartin",
+    "https://www.indiehackers.com/AlmaMartin/",
+    "https://medium.com/@almamartin",
+    "https://app.qwoted.com/sources/alma-martin",
   ],
 };
