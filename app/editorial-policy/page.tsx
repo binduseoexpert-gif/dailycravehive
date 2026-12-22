@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AUTHOR } from "@/lib/author";
+import { ORGANIZATION } from "@/lib/organization";
 
 const SITE_URL = "https://www.dailycravehive.com";
 
@@ -23,11 +24,12 @@ export default function EditorialPolicyPage() {
     description:
       "How Daily Crave Hive researches and reviews creator platforms using published fees, terms, help centers, and user and press reports.",
     isPartOf: { "@type": "WebSite", name: "Daily Crave Hive", url: SITE_URL },
-    about: { "@type": "Organization", name: "Daily Crave Hive", url: SITE_URL },
+    about: { "@type": "Organization", name: ORGANIZATION.name, url: SITE_URL, sameAs: ORGANIZATION.sameAs },
     author: {
       "@type": "Person",
       name: AUTHOR.name,
       url: AUTHOR.url,
+      sameAs: AUTHOR.sameAs,
     },
   };
 

@@ -4,6 +4,7 @@ import SiteNav from "@/components/SiteNav";
 import { Quicksand } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
+import { ORGANIZATION } from "@/lib/organization";
 
 const inter = Quicksand({
   variable: "--font-inter",
@@ -90,19 +91,16 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Organization Schema — site-wide
+  // Organization Schema, site-wide
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Daily Crave Hive",
+    name: ORGANIZATION.name,
     url: SITE_URL,
     logo: `${SITE_URL}/images/logo.webp`,
     description:
       "Honest reviews, comparisons and rankings of creator and adult platforms, with real fees, verified payouts and scam checks, based on published terms and reports.",
-    sameAs: [
-      "https://x.com/DailyCraveHive",
-      "https://in.pinterest.com/dailycravehive/",
-    ],
+    sameAs: ORGANIZATION.sameAs,
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer support",
@@ -111,7 +109,7 @@ export default function RootLayout({
     },
   };
 
-  // WebSite Schema (no SearchAction — /search is noindex)
+  // WebSite Schema (no SearchAction, /search is noindex)
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
