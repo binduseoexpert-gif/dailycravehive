@@ -1,4 +1,5 @@
 import { getPostsByCategory, getAllCategories, formatDate } from "@/lib/posts";
+import { getImageDimensions } from "@/lib/image-dimensions";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -16,7 +17,7 @@ const categoryMeta: Record<string, { name: string; h1: string; metaTitle: string
     description:
       "Honest reviews of creator and adult platforms like FeetFinder, Fanvue and Fansly — real fees, payout proof, safety checks and who each platform suits.",
     intro:
-      "Every review here follows the same rule: we check the fees, the payout terms and the complaint patterns before telling you whether a platform deserves your content. No paid rankings, no recycled press releases — just what you'd want to know before signing up.",
+      "Every review here follows the same rule: we check the fees, the payout terms and the complaint patterns before telling you whether a platform deserves your content. No paid rankings, no recycled press releases, just what you'd want to know before signing up.",
     keywords: ["creator platform reviews", "adult platform reviews", "feetfinder review", "fanvue review", "platform reviews 2026"],
   },
   comparisons: {
@@ -74,7 +75,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const categoryUrl = `${SITE_URL}/category/${slug}`;
 
   return {
-    title: meta.metaTitle,
+    title: { absolute: meta.metaTitle },
     description: meta.description,
     keywords: meta.keywords,
     alternates: {
@@ -91,7 +92,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
           url: `${SITE_URL}/images/og-default.webp`,
           width: 1200,
           height: 630,
-          alt: `${meta.h1} — Daily Crave Hive`,
+          alt: `${meta.h1}, Daily Crave Hive`,
         },
       ],
     },
@@ -160,7 +161,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
 
       {/* Hero */}
       <section className="bg-gradient-to-b from-pink-200 via-pink-300 to-pink-100 py-12">
-        <nav className="mx-auto max-w-6xl px-4 pb-4 text-sm text-[#1a1a2e]/60">
+        <nav className="mx-auto max-w-6xl px-4 pb-4 text-sm text-[#1a1a2e]">
           <Link href="/" className="hover:text-[#E8505B]">Home</Link>
           <span className="mx-2">»</span>
           <span>{meta.name}</span>
@@ -169,8 +170,59 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           {meta.h1}
         </h1>
         {meta.intro && (
-          <p className="mx-auto mt-4 max-w-2xl px-4 text-center text-[15px] leading-relaxed text-[#1a1a2e]/75">
+          <p className="mx-auto mt-4 max-w-2xl px-4 text-center text-[15px] leading-relaxed text-[#1a1a2e]">
             {meta.intro}
+          </p>
+        )}
+        {slug === "reviews" && (
+          <p className="mx-auto mt-4 max-w-2xl px-4 text-center text-[15px] leading-relaxed text-[#1a1a2e]">
+            Start with the{" "}
+            <Link href="/fun-with-feet-review" className="font-semibold text-[#c93842] underline">
+              Fun With Feet review
+            </Link>
+            , the{" "}
+            <Link href="/smutfinder-review" className="font-semibold text-[#c93842] underline">
+              SmutFinder review
+            </Link>
+            , or the{" "}
+            <Link href="/feetify-review" className="font-semibold text-[#c93842] underline">
+              Feetify review
+            </Link>
+            . Scoring and sourcing are explained in our{" "}
+            <Link href="/editorial-policy" className="font-semibold text-[#c93842] underline">
+              editorial policy
+            </Link>
+            .
+          </p>
+        )}
+        {slug === "best-of" && (
+          <p className="mx-auto mt-4 max-w-2xl px-4 text-center text-[15px] leading-relaxed text-[#1a1a2e]">
+            Compare ranked lists such as the{" "}
+            <Link href="/best-websites-to-sell-feet-pics-online" className="font-semibold text-[#c93842] underline">
+              best websites to sell feet pics online
+            </Link>{" "}
+            and the{" "}
+            <Link href="/best-foot-fetish-websites-that-are-actually-active" className="font-semibold text-[#c93842] underline">
+              best foot fetish websites that are actually active
+            </Link>
+            .
+          </p>
+        )}
+        {slug === "guides" && (
+          <p className="mx-auto mt-4 max-w-2xl px-4 text-center text-[15px] leading-relaxed text-[#1a1a2e]">
+            Useful starting points include{" "}
+            <Link href="/feetfinder-verification" className="font-semibold text-[#c93842] underline">
+              FeetFinder verification
+            </Link>
+            , the{" "}
+            <Link href="/feetfinder-app" className="font-semibold text-[#c93842] underline">
+              FeetFinder app guide
+            </Link>
+            , and{" "}
+            <Link href="/onlyfans-bank-statement" className="font-semibold text-[#c93842] underline">
+              what OnlyFans shows on a bank statement
+            </Link>
+            .
           </p>
         )}
       </section>
@@ -192,6 +244,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
                       <img
                         src={post.thumbnail}
                         alt={post.title}
+                        width={getImageDimensions(post.thumbnail)?.width ?? 1200}
+                        height={getImageDimensions(post.thumbnail)?.height ?? 630}
+                        loading="lazy"
                         className="h-full w-full object-cover"
                       />
                     )}
@@ -204,14 +259,14 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
                     <h2 className="mb-2 text-lg font-semibold text-[#1a1a2e] group-hover:text-[#E8505B]">
                       {post.title}
                     </h2>
-                    <p className="mb-3 line-clamp-2 text-sm text-gray-500">
+                    <p className="mb-3 line-clamp-2 text-sm text-[#4b5563]">
                       {post.excerpt}
                     </p>
                     <div className="flex items-center justify-between text-sm">
-                      <span className="font-medium text-[#E8505B]">
+                      <span className="font-medium text-[#c93842]">
                         {"Read More →"}
                       </span>
-                      <span className="text-gray-400">{formatDate(post.date)}</span>
+                      <span className="text-[#595959]">{formatDate(post.date)}</span>
                     </div>
                   </div>
                 </div>

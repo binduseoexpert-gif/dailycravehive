@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { SearchEntry } from "@/lib/types";
+import { getImageDimensions } from "@/lib/image-dimensions";
 
 function scorePost(post: SearchEntry, query: string, terms: string[]): number {
   const title = post.title.toLowerCase();
@@ -103,6 +104,9 @@ export default function SearchResults({ posts }: { posts: SearchEntry[] }) {
                 <img
                   src={post.thumbnail}
                   alt={post.title}
+                  width={getImageDimensions(post.thumbnail)?.width ?? 1200}
+                  height={getImageDimensions(post.thumbnail)?.height ?? 630}
+                  loading="lazy"
                   className="hidden h-24 w-40 shrink-0 rounded-lg object-cover sm:block"
                 />
               )}

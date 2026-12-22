@@ -8,6 +8,9 @@ import Script from "next/script";
 const inter = Quicksand({
   variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
+  preload: true,
+  adjustFontFallback: true,
 });
 
 const SITE_URL = "https://www.dailycravehive.com"; 
@@ -49,7 +52,7 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/images/og-default.webp`,
         width: 1200,
         height: 630,
-        alt: "Daily Crave Hive — Creator & Adult Platform Reviews",
+        alt: "Daily Crave Hive creator and adult platform reviews",
       },
     ],
   },
@@ -95,7 +98,7 @@ export default function RootLayout({
     url: SITE_URL,
     logo: `${SITE_URL}/images/logo.webp`,
     description:
-      "Honest reviews, comparisons and rankings of creator and adult platforms — real fees, verified payouts and scam checks, based on published terms and reports.",
+      "Honest reviews, comparisons and rankings of creator and adult platforms, with real fees, verified payouts and scam checks, based on published terms and reports.",
     sameAs: [
       "https://x.com/DailyCraveHive",
       "https://in.pinterest.com/dailycravehive/",

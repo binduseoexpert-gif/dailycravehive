@@ -13,11 +13,11 @@ export default function Footer() {
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 px-6 md:grid-cols-[2fr_0.7fr_0.7fr]">
         <div>
           <Link href="/">
-            <img src="/images/logo.webp" alt="DailyCraveHive" className="h-16 w-auto" />
+            <img src="/images/logo.webp" alt="Daily Crave Hive" width={640} height={160} className="h-16 w-auto" />
           </Link>
           <p className="mt-5 max-w-xs text-[14px] leading-relaxed text-white/80">
-            Honest reviews, comparisons and rankings of creator and adult platforms —
-            real fees, verified payouts and scam checks, curated by real humans, not bots.
+            Honest reviews, comparisons and rankings of creator and adult platforms,
+            with real fees, verified payouts and scam checks, curated by real humans, not bots.
           </p>
 
           <div className="mt-5 flex items-center gap-3">
@@ -43,6 +43,16 @@ export default function Footer() {
             <li>
               <Link href="/about" className="text-[13px] text-white hover:text-[#E8505B] transition">
                 About us
+              </Link>
+            </li>
+            <li>
+              <Link href="/editorial-policy" className="text-[13px] text-white hover:text-[#E8505B] transition">
+                Editorial Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/author/alma-martin" className="text-[13px] text-white hover:text-[#E8505B] transition">
+                Alma Martin
               </Link>
             </li>
             <li>
@@ -91,20 +101,20 @@ export default function Footer() {
 
       {/* 18+ + affiliate + informational disclaimer */}
       <div className="mx-auto mt-10 w-full max-w-6xl border-t border-white/10 px-6 pt-6">
-        <p className="mx-auto max-w-3xl text-center text-[12px] leading-relaxed text-white/45">
+        <p className="mx-auto max-w-3xl text-center text-[12px] leading-relaxed text-white/80">
           <strong className="text-white/70">18+ Only.</strong> This website contains
           information about adult-oriented and creator platforms and is intended solely
           for individuals aged 18 or older. Daily Crave Hive does not host, produce, or
           sell adult content. Our articles may contain affiliate links, and we may earn a
-          commission at no extra cost to you — this never influences our reviews. All
+          commission at no extra cost to you. This never influences our reviews. All
           content is for informational purposes only and is not legal or financial
           advice; always verify current details on the official platform before making
           any decision.
         </p>
       </div>
 
-      <div className="mx-auto mt-6 w-full max-w-6xl px-6 text-center text-sm text-white/50">
-        © 2026 DailyCraveHive.com — All Rights Reserved
+      <div className="mx-auto mt-6 w-full max-w-6xl px-6 text-center text-sm text-white/80">
+        © 2026 Daily Crave Hive. All Rights Reserved
       </div>
     </footer>
   );

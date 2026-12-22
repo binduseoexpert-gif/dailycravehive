@@ -31,6 +31,7 @@ const LEGACY_REDIRECTS: Record<string, string> = {
   "/mym-private-media-requests": "/mym-review",
   "/mym-certification": "/mym-review",
   "/mym-ambassador-program": "/mym-review",
+  "/review-methodology": "/editorial-policy",
 };
 
 const GONE_HTML = `<!DOCTYPE html>

@@ -4,7 +4,7 @@ import Link from "next/link";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: { absolute: "About Daily Crave Hive — Platform Reviews" },
+  title: { absolute: "About Daily Crave Hive: Platform Reviews" },
   description:
     "Independent creator and adult platform reviews based on published fees, terms and reports. No paid rankings. 18+.",
   alternates: { canonical: "https://www.dailycravehive.com/about" },
@@ -23,7 +23,7 @@ export default function AboutUsPage() {
             About Daily Crave Hive
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-[15px] text-[#1a1a2e]/70">
-            Honest reviews of creator and adult platforms — fees, payouts, safety
+            Honest reviews of creator and adult platforms covering fees, payouts, safety
             and scam checks, based on published terms and reports. Rankings
             aren&apos;t for sale. 18+.
           </p>
@@ -49,12 +49,17 @@ export default function AboutUsPage() {
             <p>So we built the site we wished existed.</p>
             <p>
               Daily Crave Hive is an independent review site run by editor{" "}
-              <strong>Alma Martin</strong>. We review creator platforms and niche
-              marketplaces from a new seller&apos;s point of view — ID
-              verification rules, fees, payout rules, safety tools, and support —
+              <Link href="/author/alma-martin" className="font-semibold text-[#c93842] underline">
+                Alma Martin
+              </Link>. We review creator platforms and niche
+              marketplaces from a new seller&apos;s point of view, including ID
+              verification rules, fees, payout rules, safety tools, and support,
               using each platform&apos;s published fees, terms and help pages plus
               user and press reports, then tell you what&apos;s real without
-              sugarcoating it.
+              sugarcoating it. Read the full{" "}
+              <Link href="/editorial-policy" className="font-semibold text-[#c93842] underline">
+                editorial policy
+              </Link>.
             </p>
             <p>
               We&apos;re independent. No company can pay to rank higher or buy a
@@ -156,8 +161,10 @@ export default function AboutUsPage() {
               people confuse — same criteria, clear winner by creator type.
             </p>
             <p>
-              <strong>Best Of</strong> — Ranked roundups of platforms that are
-              actually active and worth your time, updated as the market changes.
+              <Link href="/category/best-of" className="font-semibold text-[#c93842] underline">
+                Best Of
+              </Link>{" "}
+              roundups rank platforms that are actually active and worth your time, updated as the market changes.
             </p>
             <p>
               <strong>Guides</strong> — How-tos on selling, pricing, promotion,
@@ -174,11 +181,17 @@ export default function AboutUsPage() {
           </h2>
           <div className="space-y-4 text-base leading-relaxed text-gray-700">
             <p>
-              <strong>Alma Martin</strong> is the editor at Daily Crave Hive. She
-              reviews creator and adult platforms - fees, payouts, safety and more
-              - so readers get honest guides before they sign up. Her focus is practical advice for adult
-              creators: which platforms actually pay, how payouts work, and how to
-              stay anonymous. Rankings aren&apos;t for sale.
+              <Link href="/author/alma-martin" className="font-semibold text-[#c93842] underline">
+                Alma Martin
+              </Link>{" "}
+              is the editor at Daily Crave Hive. She reviews creator and adult platforms, fees, payouts, safety, and more, so readers get honest guides before they sign up. Rankings aren&apos;t for sale. See her{" "}
+              <Link href="/author/alma-martin" className="font-semibold text-[#c93842] underline">
+                author page
+              </Link>{" "}
+              and the{" "}
+              <Link href="/editorial-policy" className="font-semibold text-[#c93842] underline">
+                editorial policy
+              </Link>.
             </p>
           </div>
         </div>
@@ -197,7 +210,19 @@ export default function AboutUsPage() {
             <p>
               Important: affiliate partnerships never change our scores or
               recommendations. Editorial decisions are based on published fees, terms,
-              help pages and reports — not who pays a commission.
+              help pages and reports, not who pays a commission. See the{" "}
+              <Link href="/affiliate-disclosure" className="font-semibold text-[#c93842] underline">
+                affiliate disclosure
+              </Link>
+              ,{" "}
+              <Link href="/disclaimer" className="font-semibold text-[#c93842] underline">
+                disclaimer
+              </Link>
+              , and{" "}
+              <Link href="/privacy-policy" className="font-semibold text-[#c93842] underline">
+                privacy policy
+              </Link>
+              .
             </p>
           </div>
         </div>
@@ -223,8 +248,16 @@ export default function AboutUsPage() {
           <h2 className="text-2xl font-bold text-[#1a1a2e]">Get in Touch</h2>
           <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-gray-700">
             Have a question? Want a platform reviewed? Found something we got
-            wrong? We&apos;d love to hear from you — we typically reply within
-            24–48 hours.
+            wrong? We&apos;d love to hear from you. We typically reply within
+            24 to 48 hours. You can also{" "}
+            <Link href="/write-for-us" className="font-semibold text-[#c93842] underline">
+              pitch a guest post
+            </Link>{" "}
+            or use the{" "}
+            <Link href="/contact" className="font-semibold text-[#c93842] underline">
+              contact form
+            </Link>
+            .
           </p>
           <Link
             href="/contact"
