@@ -53,16 +53,6 @@ const nextConfig: NextConfig = {
         destination: "/contact",
         permanent: true,
       },
-      {
-        source: "/review-methodology",
-        destination: "/editorial-policy",
-        permanent: true,
-      },
-      {
-        source: "/review-methodology/",
-        destination: "/editorial-policy",
-        permanent: true,
-      },
     ];
   },
 };
