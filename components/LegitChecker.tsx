@@ -90,7 +90,7 @@ export default function LegitChecker({ platforms }: { platforms: CheckedPlatform
           )}
 
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className="mb-1 w-full text-[13px] text-[#888]">Popular checks:</span>
+            <span className="mb-1 w-full text-[13px] text-[#d5d5de]">Popular checks:</span>
             {platforms.slice(0, 5).map((p) => (
               <button
                 key={p.slug}

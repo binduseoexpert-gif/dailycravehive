@@ -1,4 +1,5 @@
 import { getAllPosts, formatDate } from "@/lib/posts";
+import { getImageDimensions } from "@/lib/image-dimensions";
 import Link from "next/link";
 
 export default function LatestReviews() {
@@ -9,7 +10,7 @@ export default function LatestReviews() {
       <div className="mx-auto w-full max-w-6xl px-4">
       <h2 className="border-l-4 border-[#E8505B] pl-4 text-[24px] font-bold text-[#1a1a2e] mb-10">Latest Posts</h2>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {posts.map((post) => (
+          {posts.map((post, index) => (
             <article
               key={post.slug}
               className="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-md transition hover:shadow-lg"
@@ -20,6 +21,10 @@ export default function LatestReviews() {
                     <img
                       src={post.thumbnail}
                       alt={post.title}
+                      width={getImageDimensions(post.thumbnail)?.width ?? 1200}
+                      height={getImageDimensions(post.thumbnail)?.height ?? 630}
+                      loading={index === 0 ? "eager" : "lazy"}
+                      fetchPriority={index === 0 ? "high" : "auto"}
                       className="h-full w-full object-cover"
                     />
                   </Link>
@@ -36,12 +41,12 @@ export default function LatestReviews() {
                     {post.title}
                   </h3>
                 </Link>
-                <p className="line-clamp-2 text-sm text-gray-500">{post.excerpt}</p>
+                <p className="line-clamp-2 text-sm text-[#4b5563]">{post.excerpt}</p>
                 <div className="flex items-center justify-between">
-                  <Link href={`/${post.slug}`} className="text-sm text-[#E8505B] hover:text-[#d9434d]">
+                  <Link href={`/${post.slug}`} className="text-sm text-[#c93842] hover:text-[#9f1d27]">
                   Read More →
                   </Link>
-                  <time className="text-sm text-gray-400">{formatDate(post.date)}</time>
+                  <time className="text-sm text-[#595959]">{formatDate(post.date)}</time>
                 </div>
               </div>
             </article>

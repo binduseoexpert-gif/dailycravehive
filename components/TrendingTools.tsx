@@ -54,7 +54,7 @@ export default function TrendingTools() {
           <h2 className="border-l-4 border-[#E8505B] pl-4 text-[24px] font-bold text-[#1a1a2e]">
             🧭 Start Here — What Are You Looking For?
           </h2>
-          <p className="text-sm text-[#777]">Pick your goal — we&apos;ll point you to the right guide</p>
+          <p className="text-sm text-[#4b5563]">Pick your goal, and we will point you to the right guide</p>
         </div>
 
         <div className="rounded-2xl border-2 border-[#e8505b] p-5">

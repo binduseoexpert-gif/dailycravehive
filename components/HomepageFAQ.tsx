@@ -52,7 +52,7 @@ const FAQS = [
           <h2 className="text-[26px] font-extrabold text-[#1a1a2e] md:text-[28px]">
             Frequently Asked Questions
           </h2>
-          <p className="mb-7 mt-2 text-[15px] text-[#6b6b78]">The questions readers ask us most.</p>
+          <p className="mb-7 mt-2 text-[15px] text-[#4b5563]">The questions readers ask us most.</p>
   
           <div className="max-w-[760px]">
             {FAQS.map((f, i) => (
@@ -65,7 +65,7 @@ const FAQS = [
                   {f.q}
                   <span className="text-[20px] font-bold text-[#E8505B]">+</span>
                 </summary>
-                <p className="px-4 pb-4 text-[14px] text-[#6b6b78]">{f.a}</p>
+                <p className="px-4 pb-4 text-[14px] text-[#4b5563]">{f.a}</p>
               </details>
             ))}
           </div>

@@ -35,7 +35,7 @@ export default function CategoryCards() {
             <h3 className="text-[17px] font-bold text-white transition group-hover:text-[#E8505B]">
               {cat.label}
             </h3>
-            <p className="mt-2 text-sm text-gray-400">
+            <p className="mt-2 text-sm text-[#d1d5db]">
               {count} {count === 1 ? "post" : "posts"}
             </p>
           </Link>

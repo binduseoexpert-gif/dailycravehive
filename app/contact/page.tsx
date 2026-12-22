@@ -4,6 +4,7 @@
 // Contact form wired to Web3Forms — submissions arrive in your email inbox.
 
 import { useState } from "react";
+import Link from "next/link";
 
 const SUBJECTS = [
   "General Inquiry",
@@ -68,8 +69,16 @@ export default function ContactUsPage() {
           Contact Us
         </h1>
         <p className="mx-auto mt-3 max-w-xl px-4 text-center text-[15px] text-[#555]">
-          Questions, tool suggestions, guest posts, partnerships — we read
-          everything and reply within 24–48 hours.
+          Questions, tool suggestions, guest posts, partnerships. We read
+          everything and reply within 24 to 48 hours. Guest pitches can also follow the{" "}
+          <Link href="/write-for-us" className="font-semibold text-[#c93842] underline">
+            write for us
+          </Link>{" "}
+          guidelines. See the{" "}
+          <Link href="/privacy-policy" className="font-semibold text-[#c93842] underline">
+            privacy policy
+          </Link>{" "}
+          for how messages are handled.
         </p>
       </section>
 

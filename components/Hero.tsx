@@ -40,11 +40,11 @@ export default function Hero() {
             type="text"
             name="q"
             placeholder='Search platforms, reviews & comparisons… (e.g. "FeetFinder", "OnlyFans", "Fanvue")'
-            className="flex-1 bg-transparent px-1 py-2 text-sm text-[#1a1a2e] outline-none placeholder:text-gray-400"
+            className="flex-1 bg-transparent px-1 py-2 text-sm text-[#1a1a2e] outline-none placeholder:text-[#595959]"
           />
           <button
             type="submit"
-            className="rounded-full bg-[#E8505B] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#d9434d]"
+            className="rounded-full bg-[#c93842] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#9f1d27]"
           >
             Search
           </button>

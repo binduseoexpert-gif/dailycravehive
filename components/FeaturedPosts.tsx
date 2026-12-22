@@ -71,7 +71,7 @@ export default function FeaturedPosts() {
 
               {/* meta + arrow */}
               <div className="hidden shrink-0 flex-col items-end gap-2 sm:flex">
-                <span className="text-[13px] text-[#8a8a98]">
+                <span className="text-[13px] text-[#595959]">
                   {post.readingTime}
                 </span>
                 <span className="text-[14px] font-bold text-[#E8505B]">

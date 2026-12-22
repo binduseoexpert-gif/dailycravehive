@@ -6,6 +6,7 @@ export const dynamic = "force-static";
 export const revalidate = 86400;
 
 // Googlebot and Bingbot are not listed. They follow the * group and stay allowed.
+// Training crawlers GPTBot, ClaudeBot and CCBot are allowed for AI visibility.
 const AGGRESSIVE_BOTS = [
   "Bytespider",
   "PetalBot",
@@ -16,9 +17,6 @@ const AGGRESSIVE_BOTS = [
   "DotBot",
   "BLEXBot",
   "DataForSeoBot",
-  "GPTBot",
-  "ClaudeBot",
-  "CCBot",
 ];
 
 export default function robots(): MetadataRoute.Robots {

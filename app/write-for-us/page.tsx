@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://www.dailycravehive.com/write-for-us" },
-  title: "Write For Us — Guest Posts on Creator & Adult Platforms",
+  title: { absolute: "Write For Us: Creator Platform Guest Posts" },
   description:
     "Submit a guest post to Daily Crave Hive — creator economy, adult platforms, earning guides and platform reviews. Free and sponsored options. 18+ niche.",
 };
@@ -249,7 +249,7 @@ export default function WriteForUsPage() {
             </div>
           ))}
         </div>
-        <p className="mt-4 text-[13px] text-[#8a8a98]">
+        <p className="mt-4 text-[13px] text-[#4b5563]">
           Sponsored and paid placements are disclosed and labeled in line with
           FTC and Google guidelines. We reserve the right to edit, reject, or
           adjust link attributes on any submission.
@@ -295,7 +295,7 @@ export default function WriteForUsPage() {
         >
           📧 alma@dailycravehive.com
         </a>
-        <p className="mt-4 text-[13px] text-[#8a8a98]">
+        <p className="mt-4 text-[13px] text-[#4b5563]">
           Or use our{" "}
           <a href="/contact" className="text-[#E8505B] underline">
             contact page

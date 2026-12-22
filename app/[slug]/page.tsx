@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getAllPostSlugs, getAllPosts, getPostBySlug, formatDate } from "@/lib/posts";
 import { AUTHOR } from "@/lib/author";
+import { getImageDimensions } from "@/lib/image-dimensions";
 import AuthorBox from "@/components/AuthorBox";
 import AffiliateCTA from "@/components/AffiliateCTA";
 
@@ -51,7 +52,7 @@ export async function generateMetadata({
       title: post.metaTitle || post.title,
       description: post.metaDescription || post.excerpt,
       url: postUrl,
-      siteName: "DailyCraveHive",
+      siteName: "Daily Crave Hive",
       images: [{ url: ogImage, width: 1200, height: 630, alt: post.title }],
       publishedTime: post.date,
       modifiedTime: post.updated || post.date,
@@ -104,13 +105,14 @@ function extractFAQs(content: string) {
   return faqs;
 }
 
-function extractScore(content: string): string | null {
-  // "X / 10" format
+function extractVisibleScore(content: string): { value: string; best: string } | null {
+  // Only use a score that the page itself displays.
+  const overallOutOf5 = content.match(/Overall[\s\S]{0,120}?\**\s*([\d.]+)\s*\/\s*5/i);
+  if (overallOutOf5) return { value: overallOutOf5[1], best: "5" };
+  const earnsOutOf5 = content.match(/earns a \*\*([\d.]+) out of 5\*\*/i);
+  if (earnsOutOf5) return { value: earnsOutOf5[1], best: "5" };
   const outOf10 = content.match(/Final Score:\s*\**\s*([\d.]+)\s*\/\s*10/i);
-  if (outOf10) return outOf10[1];
-  // "Our rating: X/5" or "earns a X out of 5" → convert to /10
-  const outOf5 = content.match(/(?:our rating|earns?\s+a)[:\s]*\**\s*([\d.]+)\s*(?:\/|out of)\s*5/i);
-  if (outOf5) return (parseFloat(outOf5[1]) * 2).toFixed(1);
+  if (outOf10) return { value: outOf10[1], best: "10" };
   return null;
 }
 
@@ -182,7 +184,7 @@ const components = {
     const isExternal = /^https?:\/\//i.test(href) && !href.includes("dailycravehive.com");
     return (
       <a
-        className="text-[#E8505B] underline hover:text-[#c93842]"
+        className="text-[#c93842] underline hover:text-[#9f1d27]"
         {...(isExternal ? { target: "_blank" } : {})}
         {...(isAffiliate
           ? { rel: "sponsored noopener noreferrer" }
@@ -199,10 +201,20 @@ const components = {
   hr: (props: React.HTMLAttributes<HTMLHRElement>) => (
     <hr className="my-8 border-t border-[#e8e8f0]" {...props} />
   ),
-  img: (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
-    // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
-    <img className="my-6 w-full rounded-lg border border-gray-200 shadow-sm" loading="lazy" {...props} />
-  ),
+  img: (props: React.ImgHTMLAttributes<HTMLImageElement>) => {
+    const src = typeof props.src === "string" ? props.src : undefined;
+    const dims = getImageDimensions(src);
+    return (
+      // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
+      <img
+        className="my-6 w-full rounded-lg border border-gray-200 shadow-sm"
+        loading="lazy"
+        {...props}
+        width={props.width ?? dims?.width}
+        height={props.height ?? dims?.height}
+      />
+    );
+  },
   table: (props: React.TableHTMLAttributes<HTMLTableElement>) => {
     return (
       <div
@@ -285,6 +297,7 @@ export default async function BlogPostPage({
     url: AUTHOR.url,
     jobTitle: AUTHOR.role,
     sameAs: AUTHOR.sameAs,
+    worksFor: { "@type": "Organization", name: "Daily Crave Hive", url: SITE_URL },
   };
 
   const articleSchema = {
@@ -298,7 +311,7 @@ export default async function BlogPostPage({
     author: personSchema,
     publisher: {
       "@type": "Organization",
-      name: "DailyCraveHive",
+      name: "Daily Crave Hive",
       url: SITE_URL,
       logo: { "@type": "ImageObject", url: `${SITE_URL}/images/logo.webp` },
     },
@@ -323,12 +336,13 @@ export default async function BlogPostPage({
     ? { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) }
     : null;
 
-  const score = extractScore(post.content);
+  const visibleScore = extractVisibleScore(post.content);
   const isReviewPost = /\breview\b/i.test(post.title);
   const toolName = isReviewPost ? post.title.split(/\s+Review/i)[0].trim() : null;
-  const reviewSchema = isReviewPost && score && toolName
-    ? { "@context": "https://schema.org", "@type": "Review", itemReviewed: { "@type": "SoftwareApplication", name: toolName, applicationCategory: "UtilitiesApplication", operatingSystem: "Web" }, author: personSchema, reviewRating: { "@type": "Rating", ratingValue: score, bestRating: "10", worstRating: "1" }, publisher: { "@type": "Organization", name: "DailyCraveHive", url: SITE_URL }, datePublished: post.date, url: postUrl }
+  const reviewSchema = isReviewPost && visibleScore && toolName
+    ? { "@context": "https://schema.org", "@type": "Review", itemReviewed: { "@type": "Organization", name: toolName }, author: personSchema, reviewRating: { "@type": "Rating", ratingValue: visibleScore.value, bestRating: visibleScore.best, worstRating: "1" }, publisher: { "@type": "Organization", name: "Daily Crave Hive", url: SITE_URL }, datePublished: post.date, url: postUrl }
     : null;
+  const thumbnailDims = getImageDimensions(post.thumbnail);
 
   const rankedItems = post.categorySlug === "best-of" ? extractRankedItems(post.content) : [];
   const itemListSchema = rankedItems.length > 1
@@ -346,7 +360,7 @@ export default async function BlogPostPage({
       {/* Breadcrumb */}
       <div className="border-b border-gray-200 bg-gray-50">
         <div className="mx-auto max-w-3xl px-4 py-3">
-          <nav className="flex items-center gap-2 text-sm text-gray-500">
+          <nav className="flex items-center gap-2 text-sm text-[#4b5563]">
             <Link href="/" className="hover:text-[#E8505B]">Home</Link>
             <span>»</span>
             <Link href={"/category/" + post.categorySlug} className="hover:text-[#E8505B]">{post.category}</Link>
@@ -358,10 +372,13 @@ export default async function BlogPostPage({
       <div className="bg-white">
         <div className="mx-auto max-w-4xl px-4 pt-8">
           <h1 className="text-[28px] font-bold leading-tight text-[#1a1a2e] md:text-[36px]">{post.title}</h1>
-          <div className="mt-4 flex flex-wrap items-center gap-4 pb-5 text-[13px] text-[#888]">
-          <Link href="/about" className="flex items-center gap-2 hover:opacity-80 transition">
-              <span className="inline-block h-6 w-6 rounded-full bg-[#E8505B] text-center text-xs leading-6 text-white">{AUTHOR.name.charAt(0)}</span>
-              <span className="font-medium text-[#555] hover:text-[#E8505B] transition">{AUTHOR.name}</span>
+          <div className="mt-4 flex flex-wrap items-center gap-4 pb-5 text-[13px] text-[#595959]">
+          <Link href={AUTHOR.path} className="flex items-center gap-2 hover:opacity-80 transition">
+              <span className="inline-block h-6 w-6 rounded-full bg-[#c93842] text-center text-xs leading-6 text-white">{AUTHOR.name.charAt(0)}</span>
+              <span className="font-medium text-[#555] hover:text-[#c93842] transition">{AUTHOR.name}</span>
+            </Link>
+            <Link href="/editorial-policy" className="font-medium text-[#c93842] underline">
+              Editorial policy
             </Link>
             <span>
               {post.updated
@@ -371,7 +388,16 @@ export default async function BlogPostPage({
           </div>
           {post.thumbnail && (
             <figure className="mb-4">
-              <img src={post.thumbnail} alt={post.title} width={1200} height={630} className="w-full rounded-lg" />
+              <link rel="preload" as="image" href={post.thumbnail} fetchPriority="high" />
+              <img
+                src={post.thumbnail}
+                alt={post.title}
+                width={thumbnailDims?.width ?? 1200}
+                height={thumbnailDims?.height ?? 630}
+                fetchPriority="high"
+                decoding="async"
+                className="w-full rounded-lg"
+              />
               {post.thumbnailCaption && (
                 <figcaption className="mt-2 text-center text-[13px] italic text-[#666680]">
                   {post.thumbnailCaption}
@@ -391,7 +417,7 @@ export default async function BlogPostPage({
 
               <div className="mt-10 rounded-lg border border-gray-200 bg-gray-50 p-5 text-[13px] leading-relaxed text-[#666]">
                 <strong className="text-[#1a1a2e]">Disclosure: </strong>
-                This article may contain affiliate links, which means we may earn a commission if you make a purchase — at no extra cost to you. This never influences our research or opinions. Pricing and details may change over time; always verify on the official website before making a decision.
+                This article may contain affiliate links, which means we may earn a commission if you make a purchase, at no extra cost to you. This never influences our research or opinions. Pricing and details may change over time; always verify on the official website before making a decision. See our <Link href="/editorial-policy" className="text-[#c93842] underline">editorial policy</Link> and <Link href="/affiliate-disclosure" className="text-[#c93842] underline">affiliate disclosure</Link>.
               </div>
 
               <AuthorBox />
@@ -412,14 +438,14 @@ export default async function BlogPostPage({
                     <div key={rp.slug}>
                       {rp.thumbnail && (
                         <Link href={`/${rp.slug}`}>
-                          <img src={rp.thumbnail} alt={rp.title} style={{ width: "100%", borderRadius: "8px", marginBottom: "12px", aspectRatio: "16/9", objectFit: "cover" }} />
+                          <img src={rp.thumbnail} alt={rp.title} width={getImageDimensions(rp.thumbnail)?.width ?? 1200} height={getImageDimensions(rp.thumbnail)?.height ?? 630} loading="lazy" style={{ width: "100%", borderRadius: "8px", marginBottom: "12px", aspectRatio: "16/9", objectFit: "cover" }} />
                         </Link>
                       )}
                       <Link href={`/${rp.slug}`} style={{ textDecoration: "none" }}>
                         <h3 style={{ fontSize: "15px", fontWeight: 700, color: "#1a1a2e", lineHeight: 1.4, marginBottom: "8px" }}>{rp.title}</h3>
                       </Link>
-                      <p style={{ fontSize: "12px", color: "#888", marginBottom: "8px" }}>{formatDate(rp.date)} /// No Comments</p>
-                      <Link href={`/${rp.slug}`} style={{ fontSize: "14px", color: "#E8505B", textDecoration: "none", fontWeight: 600 }}>Read More »</Link>
+                      <p style={{ fontSize: "12px", color: "#595959", marginBottom: "8px" }}>{formatDate(rp.date)} /// No Comments</p>
+                      <Link href={`/${rp.slug}`} style={{ fontSize: "14px", color: "#c93842", textDecoration: "none", fontWeight: 600 }}>Read More »</Link>
                     </div>
                   ))}
                 </div>

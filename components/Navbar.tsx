@@ -19,7 +19,7 @@ export default function Navbar({ items }: { items: NavGroup[] }) {
     <header className="sticky top-0 z-50 bg-[#2d2d3a]">
       <nav className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-3">
         <Link href="/" className="shrink-0">
-          <img src="/images/logo.webp" alt="DailyCraveHive" className="h-14 w-auto" />
+          <img src="/images/logo.webp" alt="Daily Crave Hive" width={640} height={160} className="h-14 w-auto" />
         </Link>
 
         <button
@@ -73,7 +73,7 @@ export default function Navbar({ items }: { items: NavGroup[] }) {
         <div className="mx-auto flex h-full w-full max-w-6xl flex-col overflow-y-auto px-4 py-6">
           <div className="mb-6 flex items-center justify-between">
             <Link href="/" onClick={() => setIsMobileOpen(false)}>
-              <img src="/images/logo.webp" alt="DailyCraveHive" className="h-14 w-auto" />
+              <img src="/images/logo.webp" alt="Daily Crave Hive" width={640} height={160} className="h-14 w-auto" />
             </Link>
             <button
               type="button"
